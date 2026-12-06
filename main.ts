@@ -40,6 +40,14 @@ if (/https?:\/\//i.test(LINE) || LINE.includes("www.")) {
 if (!/^Humans earn more by 2027:/.test(LINE)) {
   throw new Error("Line must pick its side in the opening clause.");
 }
+// The arithmetic the line claims, checked rather than asserted:
+// 99% of the work at 1% of the price collects 0.0099 of the original
+// pool, which is less than the last 1% at full price (0.01).
+const agentShare = 0.99 * 0.01;
+const humanShare = 0.01 * 1;
+if (!(agentShare < humanShare)) {
+  throw new Error("The 1%/99% claim in the line does not hold.");
+}
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 const entryPath = join(outputDir, "entry.txt");
